@@ -1,16 +1,34 @@
 
+
 const demoUsername = "testuser";
 const demoPassword = "Demo12345";
 
-function login(username, password) {
-  if (
-    username === demoUsername &&
-    password === demoPassword
-  ) {
-    alert("Demo login successful!");
-    return true;
-  }
+document.getElementById("loginForm")
+  .addEventListener("submit", function(event) {
+    event.preventDefault();
 
-  alert("Incorrect demo login details.");
-  return false;
-}
+    const username =
+      document.getElementById("username").value;
+
+    const password =
+      document.getElementById("password").value;
+
+    const message =
+      document.getElementById("message");
+
+    if (
+      username === demoUsername &&
+      password === demoPassword
+    ) {
+      message.textContent =
+        "Demo login successful!";
+
+      message.style.color = "green";
+    } else {
+      message.textContent =
+        "Incorrect demo credentials.";
+
+      message.style.color = "red";
+    }
+  });
+
