@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,19 +9,34 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>X HARD Security Lab</h1>
-  <p>Ethical Hacking Practice Environment</p>
 
-  <h2>Demo Login</h2>
+  <div class="container">
+    <div class="logo">X HARD LAB</div>
 
-  <form>
-    <input type="text" placeholder="Demo username" required>
-    <br><br>
-    <input type="password" placeholder="Demo password" required>
-    <br><br>
-    <button type="button">Continue</button>
-  </form>
+    <h3>Security Training Login</h3>
 
-  <p>Training environment only.</p>
+    <form id="loginForm">
+      <input
+        id="username"
+        type="text"
+        placeholder="username"
+        required
+      >
+
+      <input
+        id="password"
+        type="password"
+        placeholder="password"
+        required
+      >
+
+      <button type="submit">Continue</button>
+    </form>
+
+    <p>Authorized training environment only.</p>
+    <p id="message"></p>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
