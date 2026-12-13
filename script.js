@@ -1,34 +1,15 @@
 
 
-const demoUsername = "testuser";
-const demoPassword = "Demo12345";
 
-document.getElementById("loginForm")
-  .addEventListener("submit", function(event) {
-    event.preventDefault();
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
 
-    const username =
-      document.getElementById("username").value;
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
 
-    const password =
-      document.getElementById("password").value;
+  message.textContent =
+    "Demo only: no account details have been sent or saved.";
 
-    const message =
-      document.getElementById("message");
-
-    if (
-      username === demoUsername &&
-      password === demoPassword
-    ) {
-      message.textContent =
-        "Demo login successful!";
-
-      message.style.color = "green";
-    } else {
-      message.textContent =
-        "Incorrect demo credentials.";
-
-      message.style.color = "red";
-    }
-  });
-
+  message.style.color = "#737373";
+  form.reset();
+});
