@@ -6,8 +6,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demo Admin Dashboard</title>
+<title>X HARD LAB - Admin</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   padding: 22px;
@@ -15,31 +20,71 @@ body {
   color: white;
   font-family: Arial, sans-serif;
 }
-h1 { font-size: 25px; }
+
+header {
+  border-bottom: 1px solid #30394b;
+  padding-bottom: 18px;
+}
+
+h1 {
+  font-size: 25px;
+  color: #63a5ff;
+}
+
+.subtitle {
+  color: #aab4c5;
+}
+
+.notice {
+  background: #302b1d;
+  color: #ffd783;
+  padding: 14px;
+  border-radius: 9px;
+  margin-top: 20px;
+}
+
 .card {
   background: #1b2130;
   padding: 20px;
   margin-top: 18px;
   border-radius: 12px;
 }
+
 .number {
-  font-size: 34px;
+  font-size: 36px;
   color: #63a5ff;
   font-weight: bold;
 }
+
 .activity {
   background: #252d3e;
-  padding: 14px;
+  padding: 15px;
   margin-top: 12px;
   border-radius: 8px;
 }
-small { color: #65d69b; }
+
+small {
+  color: #65d69b;
+}
+
+footer {
+  color: #8490a4;
+  text-align: center;
+  margin-top: 30px;
+}
 </style>
 </head>
+
 <body>
 
-<h1>Admin Dashboard</h1>
-<p>Security Awareness Training</p>
+<header>
+  <h1>X HARD LAB</h1>
+  <p class="subtitle">Admin Dashboard</p>
+</header>
+
+<div class="notice">
+  Training environment only. All displayed records are fictional examples.
+</div>
 
 <div class="card">
   <p>Total sample submissions</p>
@@ -47,14 +92,18 @@ small { color: #65d69b; }
 </div>
 
 <div class="card">
-  <h3>Sample activity</h3>
+  <h3>Training activity</h3>
   <div id="activity"></div>
 </div>
 
+<footer>
+  X HARD LAB · Cybersecurity Learning Project
+</footer>
+
 <script>
 const samples = [
-  { username: "demo_user_01", time: "Sample activity" },
-  { username: "demo_user_02", time: "Sample activity" }
+  { username: "demo_user_01", status: "Training example" },
+  { username: "demo_user_02", status: "Training example" }
 ];
 
 document.getElementById("total").textContent =
@@ -69,13 +118,10 @@ samples.forEach(item => {
   const name = document.createElement("strong");
   name.textContent = item.username;
 
-  const time = document.createElement("p");
-  time.textContent = item.time;
+  const status = document.createElement("p");
+  status.textContent = item.status;
 
-  const status = document.createElement("small");
-  status.textContent = "Training example";
-
-  entry.append(name, time, status);
+  entry.append(name, status);
   activity.appendChild(entry);
 });
 </script>
