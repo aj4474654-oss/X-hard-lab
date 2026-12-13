@@ -1,130 +1,32 @@
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>X HARD LAB - Admin</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 22px;
-  background: #10131b;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  border-bottom: 1px solid #30394b;
-  padding-bottom: 18px;
-}
-
-h1 {
-  font-size: 25px;
-  color: #63a5ff;
-}
-
-.subtitle {
-  color: #aab4c5;
-}
-
-.notice {
-  background: #302b1d;
-  color: #ffd783;
-  padding: 14px;
-  border-radius: 9px;
-  margin-top: 20px;
-}
-
-.card {
-  background: #1b2130;
-  padding: 20px;
-  margin-top: 18px;
-  border-radius: 12px;
-}
-
-.number {
-  font-size: 36px;
-  color: #63a5ff;
-  font-weight: bold;
-}
-
-.activity {
-  background: #252d3e;
-  padding: 15px;
-  margin-top: 12px;
-  border-radius: 8px;
-}
-
-small {
-  color: #65d69b;
-}
-
-footer {
-  color: #8490a4;
-  text-align: center;
-  margin-top: 30px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X HARD LAB - Training Information</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+  <main class="container">
+    <h1>X HARD LAB</h1>
+    <p class="demo">Training Information</p>
 
-<header>
-  <h1>X HARD LAB</h1>
-  <p class="subtitle">Admin Dashboard</p>
-</header>
+    <h2>Security Awareness</h2>
 
-<div class="notice">
-  Training environment only. All displayed records are fictional examples.
-</div>
+    <p class="forgot">
+      This project demonstrates basic cybersecurity awareness.
+      It does not provide an admin login or store user information.
+    </p>
 
-<div class="card">
-  <p>Total sample submissions</p>
-  <div class="number" id="total">0</div>
-</div>
+    <p class="forgot">
+      Always use strong, unique passwords and never share
+      verification codes or session cookies.
+    </p>
 
-<div class="card">
-  <h3>Training activity</h3>
-  <div id="activity"></div>
-</div>
-
-<footer>
-  X HARD LAB · Cybersecurity Learning Project
-</footer>
-
-<script>
-const samples = [
-  { username: "demo_user_01", status: "Training example" },
-  { username: "demo_user_02", status: "Training example" }
-];
-
-document.getElementById("total").textContent =
-  samples.length;
-
-const activity = document.getElementById("activity");
-
-samples.forEach(item => {
-  const entry = document.createElement("div");
-  entry.className = "activity";
-
-  const name = document.createElement("strong");
-  name.textContent = item.username;
-
-  const status = document.createElement("p");
-  status.textContent = item.status;
-
-  entry.append(name, status);
-  activity.appendChild(entry);
-});
-</script>
-
+    <div class="bottom">
+      <p>X HARD LAB</p>
+      <p>Cybersecurity Learning Project</p>
+    </div>
+  </main>
 </body>
 </html>
