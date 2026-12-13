@@ -1,1 +1,126 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #10131b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 20px 0;
+  border-bottom: 1px solid #303644;
+}
+
+h1 {
+  font-size: 25px;
+}
+
+.subtitle {
+  color: #9ba3b4;
+  font-size: 13px;
+}
+
+.card {
+  background: #1b2130;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 12px;
+}
+
+.number {
+  font-size: 32px;
+  font-weight: bold;
+  color: #63a5ff;
+}
+
+.activity {
+  margin-top: 15px;
+  padding: 14px;
+  background: #252d3e;
+  border-radius: 8px;
+}
+
+.status {
+  color: #65d69b;
+  font-size: 12px;
+}
+
+footer {
+  margin-top: 30px;
+  color: #9ba3b4;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Admin Dashboard</h1>
+  <p class="subtitle">Training Demo Management</p>
+</header>
+
+<div class="card">
+  <p>Total demo submissions</p>
+  <div class="number" id="total">0</div>
+</div>
+
+<div class="card">
+  <h3>Recent Activity</h3>
+  <div id="activity">
+    No demo submissions yet.
+  </div>
+</div>
+
+<footer>
+  Demo dashboard · No passwords or OTPs stored.
+</footer>
+
+<script>
+const submissions = JSON.parse(
+  localStorage.getItem("demoSubmissions") || "[]"
+);
+
+document.getElementById("total").textContent =
+  submissions.length;
+
+const activity = document.getElementById("activity");
+
+if (submissions.length > 0) {
+  activity.innerHTML = "";
+
+  submissions.slice().reverse().forEach(item => {
+    const entry = document.createElement("div");
+    entry.className = "activity";
+
+    const username = document.createElement("strong");
+    username.textContent = item.username;
+
+    const time = document.createElement("p");
+    time.textContent = item.time;
+
+    const status = document.createElement("span");
+    status.className = "status";
+    status.textContent = "Demo submitted";
+
+    entry.append(username, time, status);
+    activity.appendChild(entry);
+  });
+}
+</script>
+
+</body>
+</html>
