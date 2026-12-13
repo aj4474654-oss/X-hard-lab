@@ -1,15 +1,26 @@
 
 
 
+
 const form = document.getElementById("loginForm");
+const username = document.getElementById("username");
 const message = document.getElementById("message");
 
 form.addEventListener("submit", function(event) {
   event.preventDefault();
 
-  message.textContent =
-    "Demo only: no account details have been sent or saved.";
+  const demoName = username.value.trim();
 
-  message.style.color = "#737373";
+  if (demoName.length === 0) {
+    message.textContent = "Please enter a demo username.";
+    message.style.color = "red";
+    return;
+  }
+
+  message.textContent =
+    "Training completed! No passwords, OTPs or account details were collected.";
+
+  message.style.color = "#16803c";
+
   form.reset();
 });
